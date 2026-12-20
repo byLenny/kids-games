@@ -185,7 +185,7 @@
     const wrap = document.createElement('div');
     wrap.className = 'home';
     const grid = document.createElement('div');
-    grid.className = 'grid' + (Object.keys(KG.games).length > 6 ? ' dense' : '');
+    grid.className = 'grid';
     wrap.appendChild(grid);
     Object.values(KG.games).forEach((g) => {
       const b = document.createElement('button');
