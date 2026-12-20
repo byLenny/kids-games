@@ -15,6 +15,10 @@
   "sv": "Hitta skuggan",
   "en": "Find the shadow"
  },
+ "game_room": {
+  "sv": "Städa rummet",
+  "en": "Tidy the room"
+ },
  "game_sort": {
   "sv": "Sortera efter storlek",
   "en": "Sort by size"
@@ -210,6 +214,14 @@
  "sort_win": {
   "sv": "Snyggt! Allt ligger i rätt ordning!",
   "en": "Great! Everything is in the right order!"
+ },
+ "room_intro": {
+  "sv": "Städa rummet! Lägg varje sak på sin plats.",
+  "en": "Tidy the room! Put everything in its place."
+ },
+ "room_win": {
+  "sv": "Vilket fint och städat rum!",
+  "en": "What a nice, tidy room!"
  },
  "play_again": {
   "sv": "Vill du spela igen?",
