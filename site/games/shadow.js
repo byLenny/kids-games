@@ -26,9 +26,9 @@
   filter:drop-shadow(0 12px 8px rgba(60,40,80,.25));position:relative;z-index:5}
 .shadow .pic.hint{animation:shint .9s ease-in-out infinite}
 @keyframes shint{50%{transform:translateY(-10px) scale(1.08)}}
-.shadow .row{display:flex;justify-content:center;align-items:center;gap:5vmin;padding:0 3vmin 3vmin}
-.shadow .sl{width:min(30vmin,240px);height:min(30vmin,240px);border-radius:32px;background:rgba(255,255,255,.7);display:grid;place-items:center;
-  font-size:min(20vmin,160px);line-height:1;box-shadow:inset 0 0 0 5px rgba(0,0,0,.06);transition:transform .15s,background .2s;animation:slin .45s cubic-bezier(.3,1.6,.5,1) backwards}
+.shadow .row{display:flex;justify-content:center;align-items:center;gap:4vmin;padding:0 3vmin 3vmin}
+.shadow .sl{width:var(--sz);height:var(--sz);border-radius:32px;background:rgba(255,255,255,.7);display:grid;place-items:center;
+  font-size:calc(var(--sz)*.66);line-height:1;box-shadow:inset 0 0 0 5px rgba(0,0,0,.06);transition:transform .15s,background .2s;animation:slin .45s cubic-bezier(.3,1.6,.5,1) backwards}
 .shadow .sl:nth-child(2){animation-delay:.1s}.shadow .sl:nth-child(3){animation-delay:.2s}
 @keyframes slin{from{transform:scale(0)}}
 .shadow .sl span{filter:brightness(0);opacity:.82;transition:filter .5s,opacity .5s}
@@ -43,8 +43,9 @@
     const my = ++gen; clearIdle();
     let key; do { key = KEYS[Math.floor(Math.random() * KEYS.length)]; } while (key === last);
     last = key;
-    const opts = shuffle([key].concat(shuffle(KEYS.filter((k) => k !== key)).slice(0, 2)));
-    el.innerHTML = '<div class="shadow"><div class="src"><button class="pic" aria-label="' + key + '">' + ITEMS[key] + '</button></div><div class="row">' +
+    const opts = shuffle([key].concat(shuffle(KEYS.filter((k) => k !== key)).slice(0, KG.level('shadow') + 1)));
+    const sz = ['min(30vmin,240px)', 'min(24vmin,190px)', 'min(19vmin,150px)'][KG.level('shadow') - 1];
+    el.innerHTML = '<div class="shadow"><div class="src"><button class="pic" aria-label="' + key + '">' + ITEMS[key] + '</button></div><div class="row" style="--sz:' + sz + '">' +
       opts.map((k) => '<div class="sl" data-k="' + k + '"><span>' + ITEMS[k] + '</span></div>').join('') + '</div></div>';
     const root = el.firstChild, pic = root.querySelector('.pic'), slots = [...root.querySelectorAll('.sl')];
     let locked = false, id = null, sx = 0, sy = 0, dragging = false;
@@ -106,8 +107,8 @@
   KG.games.shadow = {
     id: 'shadow', nameLine: 'game_shadow', color: '#90caf9', dark: '#5b97cc', icon: ICON,
     howto: {
-      sv: 'En färgglad bild visas högst upp och tre svarta skuggor längst ner. Barnet drar bilden till rätt skugga. Rätt skugga fylls med färg; vid fel glider bilden tillbaka. Tryck på bilden för att höra frågan igen.',
-      en: 'A colorful picture is shown at the top and three black shadows at the bottom. The child drags the picture onto the right shadow. The right shadow fills with color; if wrong, the picture slides back. Tap the picture to hear the question again.'
+      sv: 'En färgglad bild visas högst upp och tre svarta skuggor längst ner. Barnet drar bilden till rätt skugga. Rätt skugga fylls med färg; vid fel glider bilden tillbaka. Tryck på bilden för att höra frågan igen. Nivå 1: tre skuggor, nivå 2: fyra, nivå 3: fem.',
+      en: 'A colorful picture is shown at the top and three black shadows at the bottom. The child drags the picture onto the right shadow. The right shadow fills with color; if wrong, the picture slides back. Tap the picture to hear the question again. Level 1: three shadows, level 2: four, level 3: five.'
     },
     start(root) { el = root; injectCss(); last = ''; played = 0; round(); },
     stop() { gen++; clearIdle(); }

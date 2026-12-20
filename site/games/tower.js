@@ -43,7 +43,7 @@
   const EASY = ['square', 'plank', 'tall'], ODD = ['triangle', 'semi', 'ell', 'arch', 'cross', 'wonky', 'circle'];
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   function newPiece(slot) {
-    const b = SHAPES[Math.random() < 0.6 ? pick(EASY) : pick(ODD)]();
+    const b = SHAPES[Math.random() < [1, 0.6, 0.25][KG.level('tower') - 1] ? pick(EASY) : pick(ODD)]();
     b.plugin.color = pick(PAL);
     Body.setPosition(b, { x: slotX()[slot], y: groundY + (H - groundY) / 2 });
     if (Math.random() < 0.5) Body.rotate(b, Math.PI / 4 * Math.floor(Math.random() * 4));
@@ -70,7 +70,7 @@
       if (p.circleRadius || Math.abs(p.angle % (Math.PI / 2)) < 0.05) cx.fillRect(bb.min.x + w * 0.1, bb.min.y + h * 0.1, Math.max(4, w * 0.12), h * 0.5);
     });
   }
-  function goalY() { return Math.max(H * 0.1, groundY - (2.2 + level * 0.95) * u); }
+  function goalY() { const d = KG.level('tower') - 1; return Math.max(H * 0.1, groundY - ([1.8, 2.2, 2.6][d] + level * [0.8, 0.95, 1.1][d]) * u); }
   function drawFx() {
     if (!fx) return;
     const t = (performance.now() - fx.t0) / 1000;
@@ -287,8 +287,8 @@
   KG.games.tower = {
     id: 'tower', nameLine: 'game_tower', color: '#ffcc80', dark: '#d9993f', icon: ICON,
     howto: {
-      sv: 'Dra en bit från hyllan och släpp den – fysiken är på riktigt, så bitar kan tippa och rasa. Tryck på en bit i hyllan för att vrida den ett åttondels varv. Bitar som är placerade går att ta upp igen (släpp en bit på hyllan för att ta bort den). Det finns inget "game over": bygg upp till den streckade linjen och stå still i tre sekunder så flyttas linjen högre. Cirkelrunda och spetsiga bitar är svårast.',
-      en: 'Drag a piece from the shelf and let go – the physics is real, so pieces can tip and topple. Tap a shelf piece to turn it an eighth of a turn. Placed pieces can be picked up again (drop one on the shelf to remove it). There is no game over: build up to the dotted line and hold still for three seconds and the line moves higher. Round and pointy pieces are the hardest.'
+      sv: 'Dra en bit från hyllan och släpp den – fysiken är på riktigt, så bitar kan tippa och rasa. Tryck på en bit i hyllan för att vrida den ett åttondels varv. Bitar som är placerade går att ta upp igen (släpp en bit på hyllan för att ta bort den). Det finns inget "game over": bygg upp till den streckade linjen och stå still i tre sekunder så flyttas linjen högre. Cirkelrunda och spetsiga bitar är svårast. Nivå 1 har bara enkla klossar, nivå 2 blandar in konstiga former, nivå 3 har mest konstiga former och ett högre mål.',
+      en: 'Drag a piece from the shelf and let go – the physics is real, so pieces can tip and topple. Tap a shelf piece to turn it an eighth of a turn. Placed pieces can be picked up again (drop one on the shelf to remove it). There is no game over: build up to the dotted line and hold still for three seconds and the line moves higher. Round and pointy pieces are the hardest. Level 1 has only simple blocks, level 2 mixes in odd shapes, level 3 has mostly odd shapes and a higher goal.'
     },
     start(root) {
       el = root; alive = true; gen++;

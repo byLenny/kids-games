@@ -3,12 +3,21 @@
    Games register themselves in KG.games (see games/*.js). */
 (function () {
   'use strict';
-  const KG = window.KG = { games: {}, lines: {}, state: { lang: 'sv', sound: true, level2: false }, current: 'home' };
+  const KG = window.KG = { games: {}, lines: {}, state: { lang: 'sv', sound: true, levels: {} }, current: 'home' };
   const $ = (s) => document.querySelector(s);
   const stage = $('#stage'), caption = $('#caption');
 
   /* ---------- settings (best-effort persistence) ---------- */
   try { Object.assign(KG.state, JSON.parse(localStorage.getItem('kg-settings') || '{}')); } catch (e) { /* ignore */ }
+  if (!KG.state.levels) KG.state.levels = {};
+  /** Difficulty 1..3 of a game (stored per game). */
+  KG.level = (id) => Math.min(3, Math.max(1, KG.state.levels[id] || 1));
+  /* URL query wins over saved settings: ?lang=sv|en  &fs=1 (fullscreen) */
+  const QS = new URLSearchParams(location.search);
+  if (QS.get('lang') === 'sv' || QS.get('lang') === 'en') KG.state.lang = QS.get('lang');
+  function syncUrl(key, val) {
+    try { const u = new URL(location.href); if (val) u.searchParams.set(key, val); else u.searchParams.delete(key); history.replaceState(null, '', u); } catch (e) { /* ignore */ }
+  }
   KG.save = () => { try { localStorage.setItem('kg-settings', JSON.stringify(KG.state)); } catch (e) { /* ignore */ } };
 
   /* ---------- voice: pre-recorded mp3, browser speech as fallback ---------- */
@@ -140,11 +149,18 @@
   };
 
   /* ---------- router ---------- */
-  const homeBtn = $('#home'), langEl = $('#lang');
+  const homeBtn = $('#home'), langEl = $('#lang'), lvlEl = $('#lvl');
+  function renderLevels(id) {
+    lvlEl.innerHTML = [1, 2, 3].map((n) => '<button class="lv' + (KG.level(id) === n ? ' on' : '') + '" data-n="' + n + '" aria-label="' + n + '">' + '<i></i>'.repeat(n) + '</button>').join('');
+  }
+  lvlEl.addEventListener('click', (e) => {
+    const b = e.target.closest('.lv'); if (!b || KG.current === 'home') return;
+    KG.state.levels[KG.current] = +b.dataset.n; KG.save(); KG.sfx.pop(); KG.go(KG.current);
+  });
   function syncFlags() { langEl.querySelectorAll('.flag').forEach((f) => f.classList.toggle('on', f.dataset.l === KG.state.lang)); }
   langEl.addEventListener('click', (e) => {
     const f = e.target.closest('.flag'); if (!f) return;
-    KG.state.lang = f.dataset.l; KG.save(); KG.sfx.pop();
+    KG.state.lang = f.dataset.l; KG.save(); syncUrl('lang', f.dataset.l); KG.sfx.pop();
     KG.go('home'); KG.say('lang_' + f.dataset.l);
   });
   KG.go = function (id) {
@@ -157,7 +173,8 @@
     KG.current = id;
     const inGame = id !== 'home';
     homeBtn.hidden = !inGame;
-    langEl.hidden = inGame; syncFlags();
+    langEl.hidden = inGame; lvlEl.hidden = !inGame; syncFlags();
+    if (inGame) renderLevels(id);
     if (inGame) KG.games[id].start(stage); else renderHome();
   };
   homeBtn.addEventListener('click', () => { KG.sfx.pop(); KG.go('home'); });
@@ -177,16 +194,15 @@
     stage.appendChild(wrap);
   }
 
-  /* ---------- parent corner: 2-second press on the gear ---------- */
+  /* ---------- parent corner: tap the faint gear ---------- */
   const gear = $('#gear'), panel = $('#parent');
-  let holdTimer = null;
   const UI = {
-    sv: { title: 'Föräldrapanel', lang: 'Språk', sound: 'Ljud', on: 'På', off: 'Av', lvl: 'Blanda färger: nivå 2 (rosa, ljusblått, brunt)',
+    sv: { title: 'Föräldrapanel', lang: 'Språk', sound: 'Ljud', on: 'På', off: 'Av',
       how: 'Så spelar man', close: 'Stäng', source: 'Källkod (AGPL-3.0)',
-      note: 'Allt som sägs är förinspelade mp3-filer. Texten längst ner visar vad som sägs. Det finns inga poäng eller tider – fel svar gör bara att man får prova igen.' },
-    en: { title: 'Parent panel', lang: 'Language', sound: 'Sound', on: 'On', off: 'Off', lvl: 'Mix colors: level 2 (pink, light blue, brown)',
+      note: 'Allt som sägs är förinspelade mp3-filer. Texten längst ner visar vad som sägs. Spelen har tre nivåer (prickarna uppe till vänster). Det finns inga poäng eller tider – fel svar gör bara att man får prova igen.' },
+    en: { title: 'Parent panel', lang: 'Language', sound: 'Sound', on: 'On', off: 'Off',
       how: 'How to play', close: 'Close', source: 'Source code (AGPL-3.0)',
-      note: 'Everything spoken is a pre-recorded mp3. The text at the bottom shows what is being said. There are no scores or timers – a wrong answer just means trying again.' }
+      note: 'Everything spoken is a pre-recorded mp3. The text at the bottom shows what is being said. Each game has three levels (the dots at the top left). There are no scores or timers – a wrong answer just means trying again.' }
   };
   function openPanel() {
     KG.stopSpeech();
@@ -195,7 +211,6 @@
     let h = '<div class="sheet"><h2>' + t.title + '</h2>';
     h += '<h3>' + t.lang + '</h3><div class="row">' + seg(KG.state.lang === 'sv', 'sv', '🇸🇪 Svenska') + seg(KG.state.lang === 'en', 'en', '🇬🇧 English') + '</div>';
     h += '<h3>' + t.sound + '</h3><div class="row">' + seg(KG.state.sound, 'son', t.on) + seg(!KG.state.sound, 'soff', t.off) + '</div>';
-    h += '<h3>' + t.lvl + '</h3><div class="row">' + seg(KG.state.level2, 'l2on', t.on) + seg(!KG.state.level2, 'l2off', t.off) + '</div>';
     h += '<h3>' + t.how + '</h3><ul>';
     Object.values(KG.games).forEach((g) => { h += '<li><b>' + ((KG.lines[g.nameLine] || {})[KG.state.lang] || g.id) + ':</b> ' + g.howto[KG.state.lang] + '</li>'; });
     h += '</ul><p>' + t.note + '</p><p><a href="https://github.com/byLenny/kids-games" target="_blank" rel="noopener">' + t.source + '</a></p><button class="close" data-a="close">' + t.close + '</button></div>';
@@ -205,19 +220,12 @@
     const a = e.target.dataset && e.target.dataset.a;
     if (e.target === panel || a === 'close') { panel.hidden = true; KG.go(KG.current); return; }
     if (!a) return;
-    if (a === 'sv' || a === 'en') KG.state.lang = a;
+    if (a === 'sv' || a === 'en') { KG.state.lang = a; syncUrl('lang', a); }
     if (a === 'son' || a === 'soff') KG.state.sound = a === 'son';
-    if (a === 'l2on' || a === 'l2off') KG.state.level2 = a === 'l2on';
     KG.save(); openPanel();
   });
-  function holdStart(e) {
-    e.preventDefault(); gear.classList.add('holding');
-    holdTimer = setTimeout(() => { gear.classList.remove('holding'); holdTimer = null; openPanel(); }, 2000);
-  }
-  function holdEnd() { gear.classList.remove('holding'); clearTimeout(holdTimer); holdTimer = null; }
-  gear.addEventListener('pointerdown', holdStart);
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => gear.addEventListener(ev, holdEnd));
-  gear.addEventListener('contextmenu', (e) => e.preventDefault());
+  gear.addEventListener('click', openPanel);
+gear.addEventListener('contextmenu', (e) => e.preventDefault());
 
   /* ---------- fullscreen toggle (hidden where the browser has no fullscreen API) ---------- */
   const fsBtn = $('#fs'), docEl = document.documentElement;
@@ -232,7 +240,12 @@
       if (p && p.catch) p.catch(() => { /* refused, e.g. inside a sandboxed frame: nothing to do */ });
     } catch (e) { /* ignore */ }
   });
-  ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => document.addEventListener(ev, () => fsBtn.classList.toggle('on', fsActive())));
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => document.addEventListener(ev, () => { fsBtn.classList.toggle('on', fsActive()); syncUrl('fs', fsActive() ? '1' : ''); }));
+  // Browsers only allow fullscreen after a tap, so ?fs=1 goes fullscreen on the first touch of the page.
+  if (QS.get('fs') === '1' && !fsBtn.hidden) {
+    const once = () => { document.removeEventListener('pointerdown', once, true); if (!fsActive()) { try { const p = fsRequest.call(docEl); if (p && p.catch) p.catch(() => { /* refused */ }); } catch (e) { /* ignore */ } } };
+    document.addEventListener('pointerdown', once, true);
+  }
 
   /* ---------- boot ---------- */
   KG.start = function () {

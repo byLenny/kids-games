@@ -42,6 +42,16 @@ Earlier attempts that were dropped: Piper `sv_SE-nst-medium` (poor Swedish)
 and Meta MMS-TTS-swe (flat). The page falls back to browser speech synthesis
 if an mp3 is missing.
 
+## Levels and URL options
+
+Every game has three levels (the dots at the top left inside a game; the choice is remembered per game).
+The page also reads options from the URL, so a bookmark or home-screen shortcut can start the way you want:
+
+- `?lang=sv` or `?lang=en` sets the language.
+- `?fs=1` goes fullscreen on the first touch (browsers only allow fullscreen after a tap).
+
+Example: `https://bylenny.github.io/kids-games/?lang=en&fs=1`. The URL is updated when you change language or fullscreen.
+
 ## Scripts
 
 - `scripts/setup.sh` - one-time: creates `venv/` and installs `edge-tts` (needs

@@ -54,7 +54,8 @@
 
   async function round() {
     const my = ++gen; clearIdle();
-    const max = Math.min(10, 3 + correct);
+    const cap = [5, 8, 10][KG.level('count') - 1], nopt = KG.level('count') === 3 ? 4 : 3;
+    const max = Math.min(cap, 3 + correct);
     const n = 1 + Math.floor(Math.random() * max);
     let key; do { key = KEYS[Math.floor(Math.random() * KEYS.length)]; } while (key === last && KEYS.length > 1);
     last = key;
@@ -93,8 +94,8 @@
       await KG.wait(500); if (my !== gen) return;
       let opts = [n];
       const pool = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((k) => k !== n && Math.abs(k - n) <= 3 && k <= Math.max(max, 4)));
-      opts = opts.concat(pool.slice(0, 2));
-      while (opts.length < 3) { const k = 1 + Math.floor(Math.random() * 10); if (!opts.includes(k)) opts.push(k); }
+      opts = opts.concat(pool.slice(0, nopt - 1));
+      while (opts.length < nopt) { const k = 1 + Math.floor(Math.random() * 10); if (!opts.includes(k)) opts.push(k); }
       shuffle(opts).forEach((k) => {
         const bt = document.createElement('button'); bt.className = 'num'; bt.textContent = k;
         bt.addEventListener('click', () => pick(bt, k));
@@ -129,8 +130,8 @@
   KG.games.count = {
     id: 'count', nameLine: 'game_count', color: '#a5d6a7', dark: '#6fa571', icon: ICON,
     howto: {
-      sv: 'Djur ligger utspridda på bordet. Barnet trycker på varje djur och det räknas upp högt (ett, två, tre ...). När alla är räknade väljer barnet rätt siffra bland tre. Spelet börjar med 1–3 djur och går långsamt upp till 10 för varje rätt svar. Fel svar gungar och man får prova igen.',
-      en: 'Animals are scattered on the table. The child taps each animal and it is counted aloud (one, two, three ...). When all are counted the child picks the matching number from three. The game starts with 1–3 animals and slowly grows to 10 with each correct answer. A wrong answer wobbles and they try again.'
+      sv: 'Djur ligger utspridda på bordet. Barnet trycker på varje djur och det räknas upp högt (ett, två, tre ...). När alla är räknade väljer barnet rätt siffra bland tre. Spelet börjar med 1–3 djur och växer för varje rätt svar. Nivå 1 går upp till 5, nivå 2 till 8, nivå 3 till 10 (med fyra siffror att välja bland). Fel svar gungar och man får prova igen.',
+      en: 'Animals are scattered on the table. The child taps each animal and it is counted aloud (one, two, three ...). When all are counted the child picks the matching number from three. The game starts with 1–3 animals and grows with each correct answer. Level 1 goes up to 5, level 2 to 8, level 3 to 10 (with four numbers to choose from). A wrong answer wobbles and they try again.'
     },
     start(root) { el = root; injectCss(); last = ''; correct = 0; played = 0; round(); },
     stop() { gen++; clearIdle(); }
