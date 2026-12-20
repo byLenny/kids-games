@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <html lang="sv">
 <head>
 <meta charset="utf-8">
@@ -10,11 +11,23 @@
 <body>
 <div id="app">
   <header id="bar">
+    <div id="lang" role="group" aria-label="Språk / Language">
+      <button class="flag" data-l="sv" aria-label="Svenska">
+        <svg viewBox="0 0 60 60"><defs><clipPath id="fc"><circle cx="30" cy="30" r="30"/></clipPath></defs><g clip-path="url(#fc)"><rect width="60" height="60" fill="#006aa7"/><rect x="17" width="10" height="60" fill="#fecc00"/><rect y="25" width="60" height="10" fill="#fecc00"/></g></svg>
+      </button>
+      <button class="flag" data-l="en" aria-label="English">
+        <svg viewBox="0 0 60 60"><defs><clipPath id="fc2"><circle cx="30" cy="30" r="30"/></clipPath></defs><g clip-path="url(#fc2)"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="11"/><path d="M0 0L60 60M60 0L0 60" stroke="#c8102e" stroke-width="4"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="18"/><path d="M30 0V60M0 30H60" stroke="#c8102e" stroke-width="10"/></g></svg>
+      </button>
+    </div>
     <button id="home" class="btn-round" aria-label="Hem" hidden>
       <svg viewBox="0 0 48 48" width="40" height="40"><path d="M6 24 24 8l18 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22v18h24V22" fill="#fff"/><rect x="20" y="28" width="8" height="12" rx="2" fill="#42a5f5"/></svg>
     </button>
     <button id="gear" aria-label="Föräldrar / Parents"><span class="ring"></span>
       <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/><circle cx="12" cy="12" r="6.5"/></svg>
+    </button>
+    <button id="fs" aria-label="Helskärm / Fullscreen" hidden>
+      <svg class="fs-in" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#333" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <svg class="fs-out" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#333" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
     </button>
   </header>
   <main id="stage"></main>

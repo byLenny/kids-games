@@ -15,6 +15,14 @@
   "sv": "Hitta skuggan",
   "en": "Find the shadow"
  },
+ "lang_sv": {
+  "sv": "Nu pratar vi svenska!",
+  "en": "Now we speak Swedish!"
+ },
+ "lang_en": {
+  "sv": "Nu pratar vi engelska!",
+  "en": "Now we speak English!"
+ },
  "fb_try": {
   "sv": "Prova igen!",
   "en": "Try again!"

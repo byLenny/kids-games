@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 /* Game: Bygg ett torn / Build a tower.
    2D side view on Matter.js (real rigid-body physics). Drag a piece from the shelf and let go;
    tap a shelf piece to turn it 45 degrees. Placed pieces can be picked up again. There is no
