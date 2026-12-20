@@ -15,6 +15,10 @@
   "sv": "Hitta skuggan",
   "en": "Find the shadow"
  },
+ "game_maze": {
+  "sv": "Labyrinten",
+  "en": "The maze"
+ },
  "game_pipes": {
   "sv": "Rören",
   "en": "The pipes"
@@ -166,6 +170,14 @@
  "pipes_win": {
   "sv": "Bra! Nu rinner vattnet hela vägen!",
   "en": "Well done! The water runs all the way!"
+ },
+ "maze_intro": {
+  "sv": "Hjälp musen att hitta osten! Dra musen genom labyrinten.",
+  "en": "Help the mouse find the cheese! Drag the mouse through the maze."
+ },
+ "maze_win": {
+  "sv": "Musen hittade osten! Vad duktig du är!",
+  "en": "The mouse found the cheese! Well done!"
  },
  "play_again": {
   "sv": "Vill du spela igen?",

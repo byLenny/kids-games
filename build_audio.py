@@ -54,6 +54,7 @@ add("game_mix", "Blanda färger", "Mix colors")
 add("game_tower", "Bygg ett torn", "Build a tower")
 add("game_count", "Räkna djuren", "Count the animals")
 add("game_shadow", "Hitta skuggan", "Find the shadow")
+add("game_maze", "Labyrinten", "The maze")
 add("game_pipes", "Rören", "The pipes")
 add("lang_sv", "Nu pratar vi svenska!", "Now we speak Swedish!")
 add("lang_en", "Nu pratar vi engelska!", "Now we speak English!")
@@ -86,6 +87,9 @@ add("pipes_intro", "Led vattnet till bassängen! Dra en bit dit den passar.",
     "Lead the water to the basin! Drag a piece where it fits.")
 add("pipes_turn", "Tryck på en bit för att vrida den.", "Tap a piece to turn it.")
 add("pipes_win", "Bra! Nu rinner vattnet hela vägen!", "Well done! The water runs all the way!")
+add("maze_intro", "Hjälp musen att hitta osten! Dra musen genom labyrinten.",
+    "Help the mouse find the cheese! Drag the mouse through the maze.")
+add("maze_win", "Musen hittade osten! Vad duktig du är!", "The mouse found the cheese! Well done!")
 add("play_again", "Vill du spela igen?", "Do you want to play again?")
 
 # --- counting
