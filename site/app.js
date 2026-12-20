@@ -5,6 +5,7 @@
   'use strict';
   const KG = window.KG = { games: {}, lines: {}, state: { lang: 'sv', sound: true, levels: {} }, current: 'home' };
   const $ = (s) => document.querySelector(s);
+  const BUILD = (document.querySelector('meta[name=build]') || {}).content || 'dev';
   const stage = $('#stage'), caption = $('#caption');
 
   /* ---------- settings (best-effort persistence) ---------- */
@@ -219,7 +220,7 @@
     h += '<h3>' + t.sound + '</h3><div class="row">' + seg(KG.state.sound, 'son', t.on) + seg(!KG.state.sound, 'soff', t.off) + '</div>';
     h += '<h3>' + t.how + '</h3><ul>';
     Object.values(KG.games).forEach((g) => { h += '<li><b>' + ((KG.lines[g.nameLine] || {})[KG.state.lang] || g.id) + ':</b> ' + g.howto[KG.state.lang] + '</li>'; });
-    h += '</ul><p>' + t.note + '</p><p><a href="https://github.com/byLenny/kids-games" target="_blank" rel="noopener">' + t.source + '</a></p><button class="close" data-a="close">' + t.close + '</button></div>';
+    h += '</ul><p>' + t.note + '</p><p><a href="https://github.com/byLenny/kids-games" target="_blank" rel="noopener">' + t.source + '</a> · <small>v ' + BUILD.slice(0, 7) + '</small></p><button class="close" data-a="close">' + t.close + '</button></div>';
     panel.innerHTML = h; panel.hidden = false;
   }
   panel.addEventListener('click', (e) => {
@@ -255,7 +256,7 @@ gear.addEventListener('contextmenu', (e) => e.preventDefault());
 
   /* ---------- boot ---------- */
   KG.start = function () {
-    fetch('lines.json').then((r) => r.json()).catch(() => ({})).then((l) => { KG.lines = l; KG.go('home'); });
+    fetch('lines.json?v=' + BUILD).then((r) => r.json()).catch(() => ({})).then((l) => { KG.lines = l; KG.go('home'); });
     if (window.speechSynthesis) speechSynthesis.getVoices();
   };
 })();
