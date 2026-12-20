@@ -183,7 +183,10 @@
 
   function renderHome() {
     const wrap = document.createElement('div');
-    wrap.className = 'home' + (Object.keys(KG.games).length > 6 ? ' dense' : '');
+    wrap.className = 'home';
+    const grid = document.createElement('div');
+    grid.className = 'grid' + (Object.keys(KG.games).length > 6 ? ' dense' : '');
+    wrap.appendChild(grid);
     Object.values(KG.games).forEach((g) => {
       const b = document.createElement('button');
       b.className = 'card';
@@ -191,7 +194,7 @@
       b.setAttribute('aria-label', (KG.lines[g.nameLine] || {})[KG.state.lang] || g.id);
       b.innerHTML = g.icon;
       b.addEventListener('click', () => { KG.sfx.pop(); KG.go(g.id); });
-      wrap.appendChild(b);
+      grid.appendChild(b);
     });
     stage.appendChild(wrap);
   }

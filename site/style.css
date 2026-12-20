@@ -43,8 +43,14 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
   color:#8f8899;font-size:15px}
 
 /* home */
-.home{height:100%;display:grid;grid-template-columns:repeat(3,min(30vmin,300px));justify-content:center;
-  gap:4vmin;padding:2vmin 4vmin 3vmin;align-content:center}
+.home{height:calc(100% - 8px);margin:0 3vmin 8px;display:flex;overflow-y:auto;overflow-x:hidden;border-radius:40px;
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.34));
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.75),inset 0 10px 18px rgba(126,87,194,.12);
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b39ddb transparent;
+  -webkit-mask-image:linear-gradient(transparent,#000 22px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(transparent,#000 22px,#000 calc(100% - 26px),transparent)}
+.home::-webkit-scrollbar{width:10px}.home::-webkit-scrollbar-thumb{background:#b39ddb;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+.home .grid{margin:auto;display:grid;grid-template-columns:repeat(3,min(30vmin,300px));justify-content:center;
+  gap:4vmin;padding:max(3vmin,24px) 4vmin max(5vmin,34px)}
 .card{border:0;border-radius:36px;background:var(--c);box-shadow:0 10px 0 var(--d),0 16px 24px var(--shadow);
   display:grid;place-items:center;padding:2vmin;height:min(30vmin,260px);transition:transform .12s}
 .card:active{transform:translateY(8px);box-shadow:0 2px 0 var(--d)}
@@ -79,6 +85,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #parent .close{margin-top:18px;border:0;background:#42a5f5;color:#fff;border-radius:14px;padding:12px 24px;font-weight:800;font-size:17px}
 
 #suggest{position:absolute;right:16px;bottom:6px;z-index:3;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.05);color:#6b5d7c;font:700 14px/1 "Nunito",system-ui,sans-serif;text-decoration:none;opacity:.8}
-.home.dense{grid-template-columns:repeat(4,min(22vmin,220px));gap:3vmin}
-.home.dense .card{height:min(22vmin,200px);border-radius:28px}
-.home.dense .card svg{width:min(17vmin,150px);height:min(17vmin,150px)}
+.home .grid.dense{grid-template-columns:repeat(4,min(22vmin,220px));gap:3vmin}
+.home .grid.dense .card{height:min(22vmin,200px);border-radius:28px}
+.home .grid.dense .card svg{width:min(17vmin,150px);height:min(17vmin,150px)}
