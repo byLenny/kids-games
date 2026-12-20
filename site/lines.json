@@ -15,6 +15,10 @@
   "sv": "Hitta skuggan",
   "en": "Find the shadow"
  },
+ "game_sort": {
+  "sv": "Sortera efter storlek",
+  "en": "Sort by size"
+ },
  "game_match": {
   "sv": "Hitta paren",
   "en": "Find the pairs"
@@ -194,6 +198,18 @@
  "match_win": {
   "sv": "Du hittade alla paren! Vad duktig du är!",
   "en": "You found all the pairs! Well done!"
+ },
+ "sort_up": {
+  "sv": "Lägg dem i ordning, från minst till störst!",
+  "en": "Put them in order, from smallest to biggest!"
+ },
+ "sort_down": {
+  "sv": "Lägg dem i ordning, från störst till minst!",
+  "en": "Put them in order, from biggest to smallest!"
+ },
+ "sort_win": {
+  "sv": "Snyggt! Allt ligger i rätt ordning!",
+  "en": "Great! Everything is in the right order!"
  },
  "play_again": {
   "sv": "Vill du spela igen?",
