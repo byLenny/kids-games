@@ -54,6 +54,7 @@ add("game_mix", "Blanda färger", "Mix colors")
 add("game_tower", "Bygg ett torn", "Build a tower")
 add("game_count", "Räkna djuren", "Count the animals")
 add("game_shadow", "Hitta skuggan", "Find the shadow")
+add("game_sort", "Sortera efter storlek", "Sort by size")
 add("game_match", "Hitta paren", "Find the pairs")
 add("game_maze", "Labyrinten", "The maze")
 add("game_pipes", "Rören", "The pipes")
@@ -95,6 +96,11 @@ add("match_intro", "Hitta två som är likadana! Vänd två kort.",
     "Find two that are the same! Flip two cards.")
 add("match_found", "Ett par! Bra!", "A pair! Nice!")
 add("match_win", "Du hittade alla paren! Vad duktig du är!", "You found all the pairs! Well done!")
+add("sort_up", "Lägg dem i ordning, från minst till störst!",
+    "Put them in order, from smallest to biggest!")
+add("sort_down", "Lägg dem i ordning, från störst till minst!",
+    "Put them in order, from biggest to smallest!")
+add("sort_win", "Snyggt! Allt ligger i rätt ordning!", "Great! Everything is in the right order!")
 add("play_again", "Vill du spela igen?", "Do you want to play again?")
 
 # --- counting
