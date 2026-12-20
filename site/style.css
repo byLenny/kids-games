@@ -26,12 +26,13 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #fs .fs-out{display:none}
 #fs.on .fs-in{display:none}
 #fs.on .fs-out{display:block}
-#gear .ring{position:absolute;inset:-4px;border-radius:50%;opacity:0;
-  background:conic-gradient(#7e57c2 var(--p,0%),transparent 0);
-  -webkit-mask:radial-gradient(circle,transparent 54%,#000 56%);mask:radial-gradient(circle,transparent 54%,#000 56%)}
-#gear.holding .ring{opacity:.8;animation:ringfill 2s linear forwards}
-@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
-@keyframes ringfill{to{--p:100%}}
+#lvl{position:absolute;left:104px;top:22px;display:flex;gap:10px;z-index:3}
+.lv{height:48px;padding:0 14px;border-radius:24px;border:0;background:rgba(255,255,255,.7);display:flex;align-items:center;gap:6px;
+  box-shadow:0 3px 0 rgba(0,0,0,.12);transition:transform .15s}
+.lv i{width:14px;height:14px;border-radius:50%;background:#7e57c2}
+.lv.on{background:#7e57c2;outline:4px solid rgba(126,87,194,.35)}
+.lv.on i{background:#fff}
+.lv:active{transform:scale(.92)}
 
 .btn-round{width:72px;height:72px;border-radius:50%;border:0;background:#42a5f5;
   box-shadow:0 6px 0 #1e6fb8;display:grid;place-items:center}
@@ -42,12 +43,12 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
   color:#8f8899;font-size:15px}
 
 /* home */
-.home{height:100%;display:grid;grid-template-columns:repeat(2,min(42vmin,340px));justify-content:center;
+.home{height:100%;display:grid;grid-template-columns:repeat(3,min(30vmin,300px));justify-content:center;
   gap:4vmin;padding:2vmin 4vmin 3vmin;align-content:center}
 .card{border:0;border-radius:36px;background:var(--c);box-shadow:0 10px 0 var(--d),0 16px 24px var(--shadow);
-  display:grid;place-items:center;padding:2vmin;height:min(32vmin,270px);transition:transform .12s}
+  display:grid;place-items:center;padding:2vmin;height:min(30vmin,260px);transition:transform .12s}
 .card:active{transform:translateY(8px);box-shadow:0 2px 0 var(--d)}
-.card svg{width:min(26vmin,200px);height:min(26vmin,200px);overflow:visible}
+.card svg{width:min(23vmin,190px);height:min(23vmin,190px);overflow:visible}
 
 /* play-again offer */
 .offer{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(255,246,224,.86);animation:ofin .25s}

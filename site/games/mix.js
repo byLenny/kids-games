@@ -9,7 +9,7 @@
     orange: '#fb8c00', purple: '#8e24aa', brown: '#795548', pink: '#f48fb1', lightblue: '#81d4fa' };
   const L1 = [['red', 'yellow', 'orange'], ['blue', 'yellow', 'green'], ['red', 'blue', 'purple']];
   const L2 = [['red', 'white', 'pink'], ['blue', 'white', 'lightblue'], ['red', 'green', 'brown']];
-  const pool = () => (KG.state.level2 ? L1.concat(L2) : L1);
+  const pool = () => (KG.level('mix') === 1 ? L1 : L1.concat(L2));
 
   let el = null, gen = 0, last = -1, idleT = null, played = 0;
 
@@ -122,7 +122,7 @@
 
     function showChoices() {
       const all = [...new Set(P.map((p) => p[2]))];
-      const opts = shuffle([r].concat(shuffle(all.filter((c) => c !== r)).slice(0, 2)));
+      const opts = shuffle([r].concat(shuffle(all.filter((c) => c !== r)).slice(0, KG.level('mix') === 3 ? 3 : 2)));
       choices.innerHTML = '';
       opts.forEach((c) => {
         const bt = document.createElement('button');
@@ -212,8 +212,8 @@
   KG.games.mix = {
     id: 'mix', nameLine: 'game_mix', color: '#ce93d8', dark: '#9c64a6', icon: ICON,
     howto: {
-      sv: 'Två färgburkar och en skål. Barnet trycker på burkarna så hälls färgerna i skålen. Resultatet göms bakom ett frågetecken – barnet väljer rätt färg bland tre. Fel svar gungar försiktigt och man får prova igen. Nivå 2 (i den här panelen) lägger till rosa, ljusblått och brunt.',
-      en: 'Two paint jars and a bowl. The child taps the jars to pour the colors into the bowl. The result is hidden behind a question mark – the child picks the right color from three. A wrong answer wobbles gently and they try again. Level 2 (in this panel) adds pink, light blue and brown.'
+      sv: 'Två färgburkar och en skål. Barnet trycker på burkarna så hälls färgerna i skålen. Resultatet göms bakom ett frågetecken – barnet väljer rätt färg bland tre. Fel svar gungar försiktigt och man får prova igen. Nivå 1: rött, gult och blått. Nivå 2: lägger till rosa, ljusblått och brunt. Nivå 3: samma färger men fyra svarsalternativ.',
+      en: 'Two paint jars and a bowl. The child taps the jars to pour the colors into the bowl. The result is hidden behind a question mark – the child picks the right color from three. A wrong answer wobbles gently and they try again. Level 1: red, yellow and blue. Level 2: adds pink, light blue and brown. Level 3: the same colors but four answers to choose from.'
     },
     start(root) { el = root; injectCss(); last = -1; played = 0; round(); },
     stop() { gen++; clearIdle(); }

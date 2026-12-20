@@ -54,6 +54,7 @@ add("game_mix", "Blanda färger", "Mix colors")
 add("game_tower", "Bygg ett torn", "Build a tower")
 add("game_count", "Räkna djuren", "Count the animals")
 add("game_shadow", "Hitta skuggan", "Find the shadow")
+add("game_pipes", "Rören", "The pipes")
 add("lang_sv", "Nu pratar vi svenska!", "Now we speak Swedish!")
 add("lang_en", "Nu pratar vi engelska!", "Now we speak English!")
 add("fb_try", "Prova igen!", "Try again!")
@@ -81,6 +82,10 @@ add("tower_win", "Vilket högt torn! Vad duktig du är!", "What a tall tower! Ho
 add("tower_fall", "Hoppsan! Tornet rasade!", "Oops! The tower fell down!")
 add("tower_again", "Vill du bygga ett nytt torn?", "Do you want to build a new tower?")
 add("tower_more", "Vill du bygga ännu högre?", "Do you want to build even higher?")
+add("pipes_intro", "Led vattnet till bassängen! Dra en bit dit den passar.",
+    "Lead the water to the basin! Drag a piece where it fits.")
+add("pipes_turn", "Tryck på en bit för att vrida den.", "Tap a piece to turn it.")
+add("pipes_win", "Bra! Nu rinner vattnet hela vägen!", "Well done! The water runs all the way!")
 add("play_again", "Vill du spela igen?", "Do you want to play again?")
 
 # --- counting
