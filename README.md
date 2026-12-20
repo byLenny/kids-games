@@ -53,6 +53,14 @@ Then publish `site/` (including `audio/`) as a multi-file artifact with the
 `publish_files` tool, one `as`/`path` entry per file. Preview locally with
 `python3 -m http.server -d site`.
 
+## GitHub Pages
+
+`.github/workflows/pages.yml` deploys `site/` to
+`https://bylenny.github.io/kids-games/` on every push to `main` that touches
+`site/`. The site only uses relative URLs, so it works under that sub-path.
+One-time setup: Settings > Pages > Source: **GitHub Actions**. Pages sites are
+public, and on a free plan Pages needs a public repository.
+
 ## Adding a game
 
 1. Add its spoken lines in `build_audio.py` (or in a `lines_more.py` next to
