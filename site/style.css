@@ -79,3 +79,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #parent .close{margin-top:18px;border:0;background:#42a5f5;color:#fff;border-radius:14px;padding:12px 24px;font-weight:800;font-size:17px}
 
 #suggest{position:absolute;right:16px;bottom:6px;z-index:3;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.05);color:#6b5d7c;font:700 14px/1 "Nunito",system-ui,sans-serif;text-decoration:none;opacity:.8}
+.home.dense{grid-template-columns:repeat(4,min(22vmin,220px));gap:3vmin}
+.home.dense .card{height:min(22vmin,200px);border-radius:28px}
+.home.dense .card svg{width:min(17vmin,150px);height:min(17vmin,150px)}

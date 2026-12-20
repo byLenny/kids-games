@@ -15,6 +15,10 @@
   "sv": "Hitta skuggan",
   "en": "Find the shadow"
  },
+ "game_match": {
+  "sv": "Hitta paren",
+  "en": "Find the pairs"
+ },
  "game_maze": {
   "sv": "Labyrinten",
   "en": "The maze"
@@ -178,6 +182,18 @@
  "maze_win": {
   "sv": "Musen hittade osten! Vad duktig du är!",
   "en": "The mouse found the cheese! Well done!"
+ },
+ "match_intro": {
+  "sv": "Hitta två som är likadana! Vänd två kort.",
+  "en": "Find two that are the same! Flip two cards."
+ },
+ "match_found": {
+  "sv": "Ett par! Bra!",
+  "en": "A pair! Nice!"
+ },
+ "match_win": {
+  "sv": "Du hittade alla paren! Vad duktig du är!",
+  "en": "You found all the pairs! Well done!"
  },
  "play_again": {
   "sv": "Vill du spela igen?",
