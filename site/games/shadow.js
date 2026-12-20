@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 /* Game: Hitta skuggan / Find the shadow.
    A colorful picture sits at the top; three black silhouettes are below. Drag the picture onto
    its shadow. Right = the shadow fills with color + chime; wrong = the picture slides back. */

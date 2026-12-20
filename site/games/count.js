@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 /* Game: Räkna djuren / Count the animals.
    Animals are scattered on the table. Tap each one: it is counted aloud (ett, två, tre ...).
    When all are counted, pick the matching numeral from 3 big buttons. Starts with 1-3 and

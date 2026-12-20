@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 /* Små spel – core: settings, voice (mp3), synthesized sfx, stars, router, parent panel.
    Games register themselves in KG.games (see games/*.js). */
 (function () {
@@ -139,7 +140,13 @@
   };
 
   /* ---------- router ---------- */
-  const homeBtn = $('#home');
+  const homeBtn = $('#home'), langEl = $('#lang');
+  function syncFlags() { langEl.querySelectorAll('.flag').forEach((f) => f.classList.toggle('on', f.dataset.l === KG.state.lang)); }
+  langEl.addEventListener('click', (e) => {
+    const f = e.target.closest('.flag'); if (!f) return;
+    KG.state.lang = f.dataset.l; KG.save(); KG.sfx.pop();
+    KG.go('home'); KG.say('lang_' + f.dataset.l);
+  });
   KG.go = function (id) {
     if (KG._offerCleanup) KG._offerCleanup();
     const prev = KG.games[KG.current];
@@ -150,6 +157,7 @@
     KG.current = id;
     const inGame = id !== 'home';
     homeBtn.hidden = !inGame;
+    langEl.hidden = inGame; syncFlags();
     if (inGame) KG.games[id].start(stage); else renderHome();
   };
   homeBtn.addEventListener('click', () => { KG.sfx.pop(); KG.go('home'); });
@@ -174,10 +182,10 @@
   let holdTimer = null;
   const UI = {
     sv: { title: 'Föräldrapanel', lang: 'Språk', sound: 'Ljud', on: 'På', off: 'Av', lvl: 'Blanda färger: nivå 2 (rosa, ljusblått, brunt)',
-      how: 'Så spelar man', close: 'Stäng',
+      how: 'Så spelar man', close: 'Stäng', source: 'Källkod (AGPL-3.0)',
       note: 'Allt som sägs är förinspelade mp3-filer. Texten längst ner visar vad som sägs. Det finns inga poäng eller tider – fel svar gör bara att man får prova igen.' },
     en: { title: 'Parent panel', lang: 'Language', sound: 'Sound', on: 'On', off: 'Off', lvl: 'Mix colors: level 2 (pink, light blue, brown)',
-      how: 'How to play', close: 'Close',
+      how: 'How to play', close: 'Close', source: 'Source code (AGPL-3.0)',
       note: 'Everything spoken is a pre-recorded mp3. The text at the bottom shows what is being said. There are no scores or timers – a wrong answer just means trying again.' }
   };
   function openPanel() {
@@ -190,7 +198,7 @@
     h += '<h3>' + t.lvl + '</h3><div class="row">' + seg(KG.state.level2, 'l2on', t.on) + seg(!KG.state.level2, 'l2off', t.off) + '</div>';
     h += '<h3>' + t.how + '</h3><ul>';
     Object.values(KG.games).forEach((g) => { h += '<li><b>' + ((KG.lines[g.nameLine] || {})[KG.state.lang] || g.id) + ':</b> ' + g.howto[KG.state.lang] + '</li>'; });
-    h += '</ul><p>' + t.note + '</p><button class="close" data-a="close">' + t.close + '</button></div>';
+    h += '</ul><p>' + t.note + '</p><p><a href="https://github.com/byLenny/kids-games" target="_blank" rel="noopener">' + t.source + '</a></p><button class="close" data-a="close">' + t.close + '</button></div>';
     panel.innerHTML = h; panel.hidden = false;
   }
   panel.addEventListener('click', (e) => {
@@ -210,6 +218,21 @@
   gear.addEventListener('pointerdown', holdStart);
   ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => gear.addEventListener(ev, holdEnd));
   gear.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* ---------- fullscreen toggle (hidden where the browser has no fullscreen API) ---------- */
+  const fsBtn = $('#fs'), docEl = document.documentElement;
+  const fsActive = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const fsRequest = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+  const fsExit = document.exitFullscreen || document.webkitExitFullscreen;
+  fsBtn.hidden = !(fsRequest && fsExit && (document.fullscreenEnabled || document.webkitFullscreenEnabled));
+  fsBtn.addEventListener('click', () => {
+    KG.sfx.pop();
+    try {
+      const p = fsActive() ? fsExit.call(document) : fsRequest.call(docEl);
+      if (p && p.catch) p.catch(() => { /* refused, e.g. inside a sandboxed frame: nothing to do */ });
+    } catch (e) { /* ignore */ }
+  });
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => document.addEventListener(ev, () => fsBtn.classList.toggle('on', fsActive())));
 
   /* ---------- boot ---------- */
   KG.start = function () {

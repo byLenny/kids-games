@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Single source of truth for every spoken line.
 
 Writes site/lines.json (used by the page for captions + audio file names) and
@@ -53,6 +54,8 @@ add("game_mix", "Blanda färger", "Mix colors")
 add("game_tower", "Bygg ett torn", "Build a tower")
 add("game_count", "Räkna djuren", "Count the animals")
 add("game_shadow", "Hitta skuggan", "Find the shadow")
+add("lang_sv", "Nu pratar vi svenska!", "Now we speak Swedish!")
+add("lang_en", "Nu pratar vi engelska!", "Now we speak English!")
 add("fb_try", "Prova igen!", "Try again!")
 
 # --- color mixing

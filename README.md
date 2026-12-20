@@ -42,11 +42,20 @@ Earlier attempts that were dropped: Piper `sv_SE-nst-medium` (poor Swedish)
 and Meta MMS-TTS-swe (flat). The page falls back to browser speech synthesis
 if an mp3 is missing.
 
+## Scripts
+
+- `scripts/setup.sh` - one-time: creates `venv/` and installs `edge-tts` (needs
+  `python3` and `ffmpeg`).
+- `scripts/build-audio.sh` - writes `site/lines.json` and generates the missing
+  voice mp3s. `scripts/build-audio.sh --force tower_win mix_pick` regenerates
+  those lines in both languages.
+- `scripts/serve.sh` - serves `site/` at http://localhost:8000 for testing.
+
 ## Build and publish
 
 ```sh
-python3 -m venv venv && venv/bin/pip install -r requirements.txt
-venv/bin/python build_audio.py          # run from this folder; edge-tts must reach the Edge TTS host
+scripts/setup.sh
+scripts/build-audio.sh
 ```
 
 Then publish `site/` (including `audio/`) as a multi-file artifact with the
@@ -72,3 +81,16 @@ public, and on a free plan Pages needs a public repository.
 
 Say lines with `KG.say(id)` (resolves `true` when finished, `false` if it was
 interrupted) and use `KG.sfx.*` for synthesized sounds.
+
+## License
+
+The code is licensed under the GNU Affero General Public License v3.0 or
+later (`AGPL-3.0-or-later`, see `LICENSE`). If you run a modified version as a
+web service you must offer its source to its users; the parent panel links
+here for that reason.
+
+- `site/lib/matter.min.js` is [Matter.js](https://brm.io/matter-js/) 0.20.0
+  (MIT license, see the banner in the file).
+- The spoken lines in `site/audio/` were generated with Microsoft Edge neural
+  voices through `edge-tts`. The AGPL covers the code; check Microsoft's terms
+  before reusing those audio files outside this project.

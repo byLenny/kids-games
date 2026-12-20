@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 /* Game: Blanda färger / Mix colors.
    Tap two paint jars -> they pour into the bowl and swirl -> result is hidden ("?") ->
    pick the resulting color from 3 swatches. Wrong = soft wobble + retry; right = reveal + star. */
