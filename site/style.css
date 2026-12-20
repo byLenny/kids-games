@@ -77,3 +77,5 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #parent .seg{border:2px solid #7e57c2;background:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-size:16px}
 #parent .seg.on{background:#7e57c2;color:#fff}
 #parent .close{margin-top:18px;border:0;background:#42a5f5;color:#fff;border-radius:14px;padding:12px 24px;font-weight:800;font-size:17px}
+
+#suggest{position:absolute;right:16px;bottom:6px;z-index:3;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.05);color:#6b5d7c;font:700 14px/1 "Nunito",system-ui,sans-serif;text-decoration:none;opacity:.8}

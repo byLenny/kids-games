@@ -149,7 +149,8 @@
   };
 
   /* ---------- router ---------- */
-  const homeBtn = $('#home'), langEl = $('#lang'), lvlEl = $('#lvl');
+  const homeBtn = $('#home'), langEl = $('#lang'), lvlEl = $('#lvl'), suggestEl = $('#suggest');
+  const SUGGEST = { sv: '💡 Förslagslåda (för vuxna)', en: '💡 Suggestion box (for grown-ups)' };
   function renderLevels(id) {
     lvlEl.innerHTML = [1, 2, 3].map((n) => '<button class="lv' + (KG.level(id) === n ? ' on' : '') + '" data-n="' + n + '" aria-label="' + n + '">' + '<i></i>'.repeat(n) + '</button>').join('');
   }
@@ -174,6 +175,7 @@
     const inGame = id !== 'home';
     homeBtn.hidden = !inGame;
     langEl.hidden = inGame; lvlEl.hidden = !inGame; syncFlags();
+    suggestEl.hidden = inGame; suggestEl.textContent = SUGGEST[KG.state.lang];
     if (inGame) renderLevels(id);
     if (inGame) KG.games[id].start(stage); else renderHome();
   };
