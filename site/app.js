@@ -197,6 +197,7 @@
       grid.appendChild(b);
     });
     stage.appendChild(wrap);
+    const frame = document.createElement('div'); frame.className = 'home-frame'; stage.appendChild(frame);
   }
 
   /* ---------- parent corner: tap the faint gear ---------- */
