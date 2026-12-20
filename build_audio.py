@@ -54,6 +54,7 @@ add("game_mix", "Blanda färger", "Mix colors")
 add("game_tower", "Bygg ett torn", "Build a tower")
 add("game_count", "Räkna djuren", "Count the animals")
 add("game_shadow", "Hitta skuggan", "Find the shadow")
+add("game_room", "Städa rummet", "Tidy the room")
 add("game_sort", "Sortera efter storlek", "Sort by size")
 add("game_match", "Hitta paren", "Find the pairs")
 add("game_maze", "Labyrinten", "The maze")
@@ -101,6 +102,9 @@ add("sort_up", "Lägg dem i ordning, från minst till störst!",
 add("sort_down", "Lägg dem i ordning, från störst till minst!",
     "Put them in order, from biggest to smallest!")
 add("sort_win", "Snyggt! Allt ligger i rätt ordning!", "Great! Everything is in the right order!")
+add("room_intro", "Städa rummet! Lägg varje sak på sin plats.",
+    "Tidy the room! Put everything in its place.")
+add("room_win", "Vilket fint och städat rum!", "What a nice, tidy room!")
 add("play_again", "Vill du spela igen?", "Do you want to play again?")
 
 # --- counting
