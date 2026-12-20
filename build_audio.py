@@ -54,6 +54,7 @@ add("game_mix", "Blanda färger", "Mix colors")
 add("game_tower", "Bygg ett torn", "Build a tower")
 add("game_count", "Räkna djuren", "Count the animals")
 add("game_shadow", "Hitta skuggan", "Find the shadow")
+add("game_match", "Hitta paren", "Find the pairs")
 add("game_maze", "Labyrinten", "The maze")
 add("game_pipes", "Rören", "The pipes")
 add("lang_sv", "Nu pratar vi svenska!", "Now we speak Swedish!")
@@ -90,6 +91,10 @@ add("pipes_win", "Bra! Nu rinner vattnet hela vägen!", "Well done! The water ru
 add("maze_intro", "Hjälp musen att hitta osten! Dra musen genom labyrinten.",
     "Help the mouse find the cheese! Drag the mouse through the maze.")
 add("maze_win", "Musen hittade osten! Vad duktig du är!", "The mouse found the cheese! Well done!")
+add("match_intro", "Hitta två som är likadana! Vänd två kort.",
+    "Find two that are the same! Flip two cards.")
+add("match_found", "Ett par! Bra!", "A pair! Nice!")
+add("match_win", "Du hittade alla paren! Vad duktig du är!", "You found all the pairs! Well done!")
 add("play_again", "Vill du spela igen?", "Do you want to play again?")
 
 # --- counting

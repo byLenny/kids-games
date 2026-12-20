@@ -183,7 +183,7 @@
 
   function renderHome() {
     const wrap = document.createElement('div');
-    wrap.className = 'home';
+    wrap.className = 'home' + (Object.keys(KG.games).length > 6 ? ' dense' : '');
     Object.values(KG.games).forEach((g) => {
       const b = document.createElement('button');
       b.className = 'card';
