@@ -37,6 +37,17 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .card:active{transform:translateY(8px);box-shadow:0 2px 0 var(--d)}
 .card svg{width:min(26vmin,200px);height:min(26vmin,200px);overflow:visible}
 
+/* play-again offer */
+.offer{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(255,246,224,.86);animation:ofin .25s}
+@keyframes ofin{from{opacity:0}}
+.offer-box{display:flex;gap:6vmin}
+.offer-btn{width:min(34vmin,260px);height:min(34vmin,260px);border:0;background:none;padding:0;
+  filter:drop-shadow(0 12px 12px rgba(60,40,80,.28));animation:ofpop .5s cubic-bezier(.3,1.6,.5,1) backwards,ofpulse 1.4s ease-in-out .6s infinite}
+.offer-btn:nth-child(2){animation-delay:.12s,.7s}
+.offer-btn:active{transform:scale(.92)}
+@keyframes ofpop{from{transform:scale(0)}}
+@keyframes ofpulse{50%{transform:scale(1.07)}}
+
 /* confetti */
 .confetti{position:fixed;top:-24px;width:14px;height:20px;border-radius:3px;z-index:50;pointer-events:none;
   animation:fall var(--t,2.4s) ease-in forwards}

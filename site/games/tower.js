@@ -16,7 +16,7 @@
 
   let el, cv, cx, eng, W, H, u, groundY, raf = 0, alive = false, gen = 0;
   let shelf, held, placed, level, restT, lastH, won, idleT, lastThud = 0, resizeT = 0;
-  let dragCand = null, dragging = false;
+  let dragCand = null, dragging = false, asking = false, fx = null, hold = 0;
   const slotX = () => [0.3, 0.5, 0.7].map((f) => W * f);
 
   /* ---------- shapes (sizes in units of u) ---------- */
@@ -70,14 +70,43 @@
     });
   }
   function goalY() { return Math.max(H * 0.1, groundY - (2.2 + level * 0.95) * u); }
+  function drawFx() {
+    if (!fx) return;
+    const t = (performance.now() - fx.t0) / 1000;
+    if (t > 2) { fx = null; return; }
+    const a = t > 1.5 ? 1 - (t - 1.5) / 0.5 : 1, pop = Math.min(1, t / 0.3);
+    cx.save(); cx.globalAlpha = a; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.translate(W / 2, H * 0.36);
+    if (fx.kind === 'win') {
+      cx.scale(pop * (1 + 0.06 * Math.sin(t * 12)), pop * (1 + 0.06 * Math.sin(t * 12)));
+      cx.font = Math.round(u * 3.4) + 'px serif'; cx.fillText('⭐', 0, 0);
+      cx.font = Math.round(u * 1.3) + 'px serif'; cx.fillText('🎉', -u * 2.2, -u * 1.1); cx.fillText('🎉', u * 2.2, -u * 1.1);
+    } else {
+      cx.rotate(Math.sin(t * 14) * 0.12 * (1 - Math.min(1, t)));
+      cx.scale(pop, pop); cx.font = Math.round(u * 3) + 'px serif'; cx.fillText('😮', 0, 0);
+    }
+    cx.restore();
+  }
   function draw() {
-    cx.clearRect(0, 0, W, H);
+    const shaking = fx && fx.kind === 'fall' && performance.now() - fx.t0 < 500;
+    cx.save();
+    if (shaking) cx.translate((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 12);
+    drawScene();
+    cx.restore();
+    drawFx();
+  }
+  function drawScene() {
+    cx.clearRect(-20, -20, W + 40, H + 40);
     // goal line
     const gy = goalY();
-    cx.save(); cx.setLineDash([16, 14]); cx.lineWidth = 6; cx.strokeStyle = '#ffb300'; cx.lineCap = 'round';
+    cx.save(); cx.setLineDash([16, 14]); cx.lineWidth = 6; cx.strokeStyle = hold > 0 ? '#43a047' : '#ffb300'; cx.lineCap = 'round';
     cx.beginPath(); cx.moveTo(40, gy); cx.lineTo(W - 90, gy); cx.stroke(); cx.restore();
-    cx.font = Math.round(u * 0.7) + 'px serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.font = Math.round(u * (0.7 + 0.25 * hold)) + 'px serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
     cx.fillText('⭐', W - 52, gy);
+    if (hold > 0) {   // "hold still" ring fills while the tower stands above the line
+      cx.save(); cx.strokeStyle = '#43a047'; cx.lineWidth = 9; cx.lineCap = 'round';
+      cx.beginPath(); cx.arc(W - 52, gy, u * 0.62, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * hold); cx.stroke(); cx.restore();
+    }
     // floor + shelf
     cx.fillStyle = '#c9a26b'; cx.fillRect(0, groundY, W, H - groundY);
     cx.fillStyle = '#e0bd88'; cx.fillRect(0, groundY, W, 10);
@@ -175,8 +204,30 @@
 
   /* ---------- loop ---------- */
   let prev = 0, acc = 0;
+  async function afterWin() {
+    asking = true; hold = 0;
+    fx = { kind: 'win', t0: performance.now() };
+    KG.sfx.chime(); KG.confetti(50);
+    const my = gen;
+    await KG.say('tower_win'); if (!alive || my !== gen) return;
+    const r = await KG.offer('tower_more', ['again', 'new']);
+    if (!alive || my !== gen || r === 'cancel') return;
+    asking = false;
+    if (r === 'new') reset(); else restT = 0;      // 'again': keep building, the line is already higher
+  }
+  async function afterFall() {
+    asking = true; hold = 0;
+    fx = { kind: 'fall', t0: performance.now() };
+    KG.sfx.wobble();
+    const my = gen;
+    await KG.say('tower_fall'); if (!alive || my !== gen) return;
+    const r = await KG.offer('tower_again', ['new']);
+    if (!alive || my !== gen || r === 'cancel') return;
+    asking = false; reset();
+  }
   function restCheck(dt) {
-    if (held) { restT = 0; return; }
+    if (asking) return;
+    if (held) { restT = 0; hold = 0; return; }
     let moving = false, top = Infinity;
     for (let i = placed.length - 1; i >= 0; i--) {
       const b = placed[i];
@@ -184,18 +235,17 @@
       if (b.speed > 0.25 || Math.abs(b.angularSpeed) > 0.02) moving = true;
       if (b.bounds.min.y < top) top = b.bounds.min.y;
     }
-    if (moving) { restT = 0; return; }
+    if (moving) { restT = 0; hold = 0; return; }
     const before = restT; restT += dt;
     const height = placed.length ? groundY - top : 0;
+    const needed = groundY - goalY();
+    hold = !won && height >= needed ? Math.min(1, restT / 3000) : 0;
     if (before < 1000 && restT >= 1000) {
-      if (lastH > 1.8 * u && height < lastH - 0.9 * u) { KG.sfx.wobble(); KG.say('tower_fall'); }
+      const fell = lastH > 1.8 * u && height < lastH - 0.9 * u;
       lastH = height;
+      if (fell) { afterFall(); return; }
     }
-    if (restT >= 3000 && !won && height >= groundY - goalY()) {
-      won = true; level++;
-      KG.sfx.chime(); KG.confetti(50);
-      KG.say('tower_win');
-    }
+    if (restT >= 3000 && !won && height >= needed) { won = true; level++; afterWin(); }
   }
   function frame(t) {
     if (!alive) return;
@@ -224,7 +274,7 @@
     cx = cv.getContext('2d'); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   function reset() {
-    level = 0; restT = 0; lastH = 0; won = false; dragCand = null; dragging = false;
+    level = 0; restT = 0; lastH = 0; won = false; dragCand = null; dragging = false; asking = false; fx = null; hold = 0;
     if (eng) { Events.off(eng); Engine.clear(eng); }
     build();
   }

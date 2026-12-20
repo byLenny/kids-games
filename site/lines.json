@@ -128,12 +128,24 @@
   "en": "Tap a piece to turn it."
  },
  "tower_win": {
-  "sv": "Vilket högt torn! Hurra!",
+  "sv": "Vilket högt torn! Vad duktig du är!",
   "en": "What a tall tower! Hooray!"
  },
  "tower_fall": {
-  "sv": "Hoppsan! Nu bygger vi igen!",
-  "en": "Oops! Let's build again!"
+  "sv": "Hoppsan! Tornet rasade!",
+  "en": "Oops! The tower fell down!"
+ },
+ "tower_again": {
+  "sv": "Vill du bygga ett nytt torn?",
+  "en": "Do you want to build a new tower?"
+ },
+ "tower_more": {
+  "sv": "Vill du bygga ännu högre?",
+  "en": "Do you want to build even higher?"
+ },
+ "play_again": {
+  "sv": "Vill du spela igen?",
+  "en": "Do you want to play again?"
  },
  "n_1": {
   "sv": "Ett.",
