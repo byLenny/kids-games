@@ -12,7 +12,7 @@
   const ICON = '<svg viewBox="0 0 200 200"><g font-size="64" text-anchor="middle"><text x="55" y="80">🐱</text><text x="140" y="80">🐥</text><text x="98" y="130">🐸</text></g>' +
     '<g font-family="Nunito,Arial,sans-serif" font-weight="900" font-size="58" text-anchor="middle" fill="#fff" stroke="#388e3c" stroke-width="4" paint-order="stroke"><text x="100" y="188">1 2 3</text></g></svg>';
 
-  let el = null, gen = 0, correct = 0, last = '', idleT = null;
+  let el = null, gen = 0, correct = 0, last = '', idleT = null, played = 0;
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const clearIdle = () => { clearTimeout(idleT); idleT = null; };
 
@@ -81,14 +81,15 @@
         if (b.classList.contains('done') || my !== gen) return;
         counted++; b.classList.add('done'); b.classList.remove('hint');
         const bd = document.createElement('span'); bd.className = 'badge'; bd.textContent = counted; b.appendChild(bd);
-        KG.sfx.pop(); KG.say('n_' + counted); arm();
-        if (counted === n) allCounted();
+        KG.sfx.pop(); const spoken = KG.say('n_' + counted); arm();
+        if (counted === n) allCounted(spoken);
       });
       field.appendChild(b);
     });
 
-    async function allCounted() {
-      await KG.wait(900); if (my !== gen) return;
+    async function allCounted(spoken) {
+      await spoken;                 // let the last number finish before asking
+      await KG.wait(500); if (my !== gen) return;
       let opts = [n];
       const pool = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((k) => k !== n && Math.abs(k - n) <= 3 && k <= Math.max(max, 4)));
       opts = opts.concat(pool.slice(0, 2));
@@ -115,6 +116,7 @@
       field.querySelectorAll('.an').forEach((a, i) => a.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(-50%,-70%) scale(1.2)' }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: 450, delay: i * 70 }));
       await KG.say('count_win_' + n); if (my !== gen) return;
       await KG.wait(900); if (my !== gen) return;
+      if (++played % 5 === 0) { await KG.offer('play_again', ['again']); if (my !== gen) return; }
       round();
     }
 
@@ -129,7 +131,7 @@
       sv: 'Djur ligger utspridda på bordet. Barnet trycker på varje djur och det räknas upp högt (ett, två, tre ...). När alla är räknade väljer barnet rätt siffra bland tre. Spelet börjar med 1–3 djur och går långsamt upp till 10 för varje rätt svar. Fel svar gungar och man får prova igen.',
       en: 'Animals are scattered on the table. The child taps each animal and it is counted aloud (one, two, three ...). When all are counted the child picks the matching number from three. The game starts with 1–3 animals and slowly grows to 10 with each correct answer. A wrong answer wobbles and they try again.'
     },
-    start(root) { el = root; injectCss(); last = ''; correct = 0; round(); },
+    start(root) { el = root; injectCss(); last = ''; correct = 0; played = 0; round(); },
     stop() { gen++; clearIdle(); }
   };
 })();

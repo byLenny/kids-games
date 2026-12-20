@@ -10,7 +10,7 @@
   const L2 = [['red', 'white', 'pink'], ['blue', 'white', 'lightblue'], ['red', 'green', 'brown']];
   const pool = () => (KG.state.level2 ? L1.concat(L2) : L1);
 
-  let el = null, gen = 0, last = -1, idleT = null;
+  let el = null, gen = 0, last = -1, idleT = null, played = 0;
 
   const ICON = '<svg viewBox="0 0 200 200"><defs><clipPath id="mc"><circle cx="78" cy="100" r="58"/></clipPath></defs>' +
     '<circle cx="78" cy="100" r="58" fill="#e53935"/><circle cx="122" cy="100" r="58" fill="#fdd835"/>' +
@@ -149,6 +149,7 @@
       bowl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 500 });
       await KG.say('mix_win_' + key); if (my !== gen) return;
       await KG.wait(900); if (my !== gen) return;
+      if (++played % 5 === 0) { await KG.offer('play_again', ['again']); if (my !== gen) return; }
       round();
     }
 
@@ -213,7 +214,7 @@
       sv: 'Två färgburkar och en skål. Barnet trycker på burkarna så hälls färgerna i skålen. Resultatet göms bakom ett frågetecken – barnet väljer rätt färg bland tre. Fel svar gungar försiktigt och man får prova igen. Nivå 2 (i den här panelen) lägger till rosa, ljusblått och brunt.',
       en: 'Two paint jars and a bowl. The child taps the jars to pour the colors into the bowl. The result is hidden behind a question mark – the child picks the right color from three. A wrong answer wobbles gently and they try again. Level 2 (in this panel) adds pink, light blue and brown.'
     },
-    start(root) { el = root; injectCss(); last = -1; round(); },
+    start(root) { el = root; injectCss(); last = -1; played = 0; round(); },
     stop() { gen++; clearIdle(); }
   };
 })();

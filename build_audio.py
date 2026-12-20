@@ -74,8 +74,11 @@ add("tower_intro", "Bygg ett högt torn! Dra en bit och släpp den.",
     "Build a tall tower! Drag a piece and let go.")
 add("tower_goal", "Bygg upp till den streckade linjen!", "Build up to the dotted line!")
 add("tower_turn", "Tryck på en bit för att vrida den.", "Tap a piece to turn it.")
-add("tower_win", "Vilket högt torn! Hurra!", "What a tall tower! Hooray!")
-add("tower_fall", "Hoppsan! Nu bygger vi igen!", "Oops! Let's build again!")
+add("tower_win", "Vilket högt torn! Vad duktig du är!", "What a tall tower! Hooray!")
+add("tower_fall", "Hoppsan! Tornet rasade!", "Oops! The tower fell down!")
+add("tower_again", "Vill du bygga ett nytt torn?", "Do you want to build a new tower?")
+add("tower_more", "Vill du bygga ännu högre?", "Do you want to build even higher?")
+add("play_again", "Vill du spela igen?", "Do you want to play again?")
 
 # --- counting
 NUMS = [("ett", "one"), ("två", "two"), ("tre", "three"), ("fyra", "four"), ("fem", "five"),

@@ -11,7 +11,7 @@
     '<text x="138" y="170" style="filter:brightness(0);opacity:.75">🐱</text></g>' +
     '<path d="M104 112l16 18 16-18" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  let el = null, gen = 0, last = '', idleT = null;
+  let el = null, gen = 0, last = '', idleT = null, played = 0;
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const clearIdle = () => { clearTimeout(idleT); idleT = null; };
 
@@ -86,6 +86,7 @@
         slots.forEach((s) => { if (s !== n) s.style.opacity = '.3'; });
         await KG.say('sh_win_' + key); if (my !== gen) return;
         await KG.wait(900); if (my !== gen) return;
+        if (++played % 5 === 0) { await KG.offer('play_again', ['again']); if (my !== gen) return; }
         round();
       } else {
         KG.sfx.wobble();
@@ -107,7 +108,7 @@
       sv: 'En färgglad bild visas högst upp och tre svarta skuggor längst ner. Barnet drar bilden till rätt skugga. Rätt skugga fylls med färg; vid fel glider bilden tillbaka. Tryck på bilden för att höra frågan igen.',
       en: 'A colorful picture is shown at the top and three black shadows at the bottom. The child drags the picture onto the right shadow. The right shadow fills with color; if wrong, the picture slides back. Tap the picture to hear the question again.'
     },
-    start(root) { el = root; injectCss(); last = ''; round(); },
+    start(root) { el = root; injectCss(); last = ''; played = 0; round(); },
     stop() { gen++; clearIdle(); }
   };
 })();

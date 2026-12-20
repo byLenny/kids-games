@@ -46,12 +46,15 @@
         const v = pickVoice(l); if (v) u.voice = v;
         u.onend = () => fin(my === speakToken);
         u.onerror = () => fin(true);
+        // some browsers never fire end/error when no voice is installed: never let a game wait forever
+        setTimeout(() => fin(my === speakToken), 2500 + line[lang].length * 90);
         speechSynthesis.speak(u);
       };
       const a = new Audio('audio/' + id + '-' + lang + '.mp3');
       cur = a;
       a.onended = () => fin(my === speakToken);
       a.onerror = tts;
+      setTimeout(() => fin(my === speakToken), 20000);   // safety net for a stalled download
       a.play().catch(tts);
     });
   };
@@ -112,9 +115,33 @@
     }
   };
 
+  /* ---------- "play again?" offer: big picture buttons, no reading ---------- */
+  const OFFER_ICONS = {
+    again: '<svg viewBox="0 0 48 48" width="100%" height="100%"><circle cx="24" cy="24" r="22" fill="#43a047"/><path d="M19 14l16 10-16 10z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>',
+    new: '<svg viewBox="0 0 48 48" width="100%" height="100%"><circle cx="24" cy="24" r="22" fill="#ff7043"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M33 24a9 9 0 1 1-2.7-6.4"/><path d="M33 12v6h-6"/></g></svg>'
+  };
+  KG.offer = function (lineId, buttons) {
+    return new Promise((resolve) => {
+      const ov = document.createElement('div');
+      ov.className = 'offer';
+      ov.innerHTML = '<div class="offer-box">' + buttons.map((b) => '<button class="offer-btn" data-id="' + b + '" aria-label="' + b + '">' + OFFER_ICONS[b] + '</button>').join('') + '</div>';
+      stage.appendChild(ov);
+      let rem = null;
+      const done = (id) => { clearInterval(rem); KG._offerCleanup = null; ov.remove(); resolve(id); };
+      KG._offerCleanup = () => { KG.stopSpeech(); done('cancel'); };
+      ov.addEventListener('click', (e) => {
+        const b = e.target.closest('.offer-btn'); if (!b) return;
+        KG.sfx.pop(); KG.stopSpeech(); done(b.dataset.id);
+      });
+      KG.say(lineId);
+      rem = setInterval(() => KG.say(lineId), 20000);
+    });
+  };
+
   /* ---------- router ---------- */
   const homeBtn = $('#home');
   KG.go = function (id) {
+    if (KG._offerCleanup) KG._offerCleanup();
     const prev = KG.games[KG.current];
     if (prev && prev.stop) prev.stop();
     KG.stopSpeech();
